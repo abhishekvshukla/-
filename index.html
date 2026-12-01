@@ -2,14 +2,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Abhishek Shukla</title>
 <meta name="description" content="Abhishek Shukla: finance, machine learning and quant research. Crank the machine for the résumé.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Sora:wght@400;600&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Sora:wght@400;600&family=VT323&family=Lilita+One&display=swap">
 <style>
 :root{--m:#ff2bd6;--c:#20f0ff;--y:#f6ff3d;--v:#7a3cff;--bg:#05010f;--tx:#f4eeff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:Sora,system-ui,sans-serif;overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%}
 #fx{display:none;z-index:30}
-h1{position:absolute;left:6vw;top:calc(env(safe-area-inset-top,0px) + 17%);margin:0;font:900 clamp(40px,12.5vw,130px)/.95 Unbounded,Impact,sans-serif;text-shadow:-3px 0 var(--c),3px 0 var(--m),0 0 30px rgba(122,60,255,.6);z-index:2}
-h1 small{display:block;font:600 clamp(11px,2.6vw,16px)/1.4 Sora,sans-serif;letter-spacing:.06em;text-shadow:none;color:var(--c);margin-top:14px}
+h1{position:absolute;left:6vw;top:calc(env(safe-area-inset-top,0px) + 17%);margin:0;font:400 clamp(48px,15vw,150px)/.92 "Lilita One",Impact,sans-serif;color:#fff;-webkit-text-stroke:12px #14052e;paint-order:stroke fill;text-shadow:5px 7px 0 var(--m),0 0 34px rgba(122,60,255,.7);z-index:2}
+h1 small{display:block;font:600 clamp(11px,2.6vw,16px)/1.4 Sora,sans-serif;letter-spacing:.06em;text-shadow:none;-webkit-text-stroke:0;color:var(--c);margin-top:14px}
 .row{position:absolute;right:calc(clamp(64px,16vw,96px) + 28px);top:57%;transform:translateY(-97%);display:flex;gap:8px;align-items:flex-end;z-index:3}
 .m{all:unset;cursor:pointer;position:relative;width:clamp(70px,20vw,170px);aspect-ratio:1/1.95;border:2px solid var(--k);border-radius:8px;display:block;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 40%),#0d0524;box-shadow:0 0 22px var(--k),inset 0 0 18px rgba(255,255,255,.08);animation:bob 4s ease-in-out infinite}
 .m:nth-child(2){animation-delay:-1.3s}.m:nth-child(3){animation-delay:-2.6s}
@@ -25,7 +25,7 @@ h1 small{display:block;font:600 clamp(11px,2.6vw,16px)/1.4 Sora,sans-serif;lette
 .v i{background:repeating-linear-gradient(#08123a 0 20%,var(--c) 20% 22%,#08123a 22% 44%);opacity:.9}
 @keyframes sc{50%{filter:hue-rotate(60deg)}}
 .hello{position:absolute;left:6vw;bottom:calc(env(safe-area-inset-bottom,0px) + 17%);z-index:4}
-.say{font:600 clamp(15px,4.4vw,22px) Unbounded,sans-serif;margin:0 0 14px}
+.say{font:400 clamp(18px,5vw,28px) "Lilita One",sans-serif;margin:0 0 14px}
 .say b{display:inline-block;min-width:7.5em;text-align:center;background:var(--m);border-radius:99px;padding:5px 14px;box-shadow:0 0 18px var(--m)}
 .links{display:flex;flex-wrap:wrap;gap:10px;max-width:90vw}
 .pill{all:unset;cursor:pointer;font:22px/1 VT323,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--m);padding:8px 18px;border:3px solid var(--m);border-radius:99px;background:#05010f;box-shadow:0 0 16px var(--m),inset 0 0 10px rgba(255,43,214,.35)}
@@ -48,7 +48,7 @@ h1 small{display:block;font:600 clamp(11px,2.6vw,16px)/1.4 Sora,sans-serif;lette
 li{margin:5px 0;line-height:1.45;font-size:14px}
 #bg{image-rendering:pixelated}
 .ht{position:fixed;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(circle,rgba(0,0,0,.6) 0 1.1px,transparent 1.7px) 0 0/5px 5px,repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
-.nav{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:14px;right:14px;display:flex;flex-wrap:wrap;gap:8px;z-index:5}
+.nav{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:14px;right:70px;display:flex;flex-wrap:wrap;gap:8px;z-index:5}
 .nav .pill{font-size:19px;padding:5px 14px}
 .vn{all:unset;cursor:pointer;position:fixed;z-index:6;top:50%;transform:translateY(-50%);right:12px;width:clamp(64px,16vw,96px);height:clamp(64px,16vw,96px);border-radius:50%;filter:drop-shadow(0 0 16px var(--v))}
 .vn:focus-visible{outline:3px solid var(--y);outline-offset:3px}
@@ -57,7 +57,25 @@ li{margin:5px 0;line-height:1.45;font-size:14px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .lab{position:absolute;left:28%;top:28%;width:44%;height:44%;border-radius:50%;background:#ff6f91;border:2px solid #1b0a46;display:grid;place-items:center;color:#fff;font:700 11px/1 Sora,sans-serif}
 .tk{position:absolute;right:4vw;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);z-index:4;text-decoration:none;font:26px/1 VT323,monospace;letter-spacing:.06em;color:#fff;padding:14px 30px;background:linear-gradient(#b0208f,#e0307f);clip-path:polygon(0 0,100% 0,100% 33%,95% 50%,100% 67%,100% 100%,0 100%,0 67%,5% 50%,0 33%);filter:drop-shadow(0 0 10px var(--m))}
-@media (min-width:900px){h1{font-size:7vw}}
+.mc{all:unset;cursor:pointer;width:clamp(70px,20vw,170px);display:block;filter:drop-shadow(0 0 14px var(--m));animation:bob 4s ease-in-out infinite}
+.mc:nth-child(2){animation-delay:-1.3s;filter:drop-shadow(0 0 14px var(--y))}.mc:nth-child(3){animation-delay:-2.6s;filter:drop-shadow(0 0 14px var(--c))}
+.mc svg{display:block;width:100%;height:auto}.mc text{font-family:"Lilita One",sans-serif}.mc:focus-visible{outline:3px solid var(--y);outline-offset:4px}
+.tg{all:unset;cursor:pointer;position:fixed;z-index:6;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:#05010f;color:var(--y);border:3px solid var(--m);box-shadow:0 0 14px var(--m)}
+html[data-th="light"]{--m:#ff3d8b;--c:#0a7fd1;--y:#14052e;--v:#ffb92e}
+html[data-th="light"] body{color:#14052e}
+html[data-th="light"] h1{-webkit-text-stroke-color:#14052e;text-shadow:0 8px 0 #14052e}
+html[data-th="light"] h1 small{color:#14052e}
+html[data-th="light"] .pill{font:400 19px/1 "Lilita One",sans-serif;letter-spacing:0;text-transform:none;color:#14052e;background:#fff;border-color:#14052e;box-shadow:3px 4px 0 var(--m)}
+html[data-th="light"] .pill:hover{background:#fff0b8}
+html[data-th="light"] .say b{background:#14052e;color:#fff;box-shadow:none}
+html[data-th="light"] .ht{opacity:.22}
+html[data-th="light"] .tg{background:#fff;color:#14052e;border-color:#14052e;box-shadow:3px 4px 0 var(--m)}
+html[data-th="light"] #pn{background:rgba(255,244,200,.96);color:#14052e}
+html[data-th="light"] .card{background:#fff;box-shadow:4px 4px 0 var(--m);border-left-color:#14052e}
+html[data-th="light"] .card small{color:#0a7fd1}
+html[data-th="light"] .chip{border-color:#14052e;box-shadow:3px 3px 0 var(--m);background:#fff;color:#14052e}
+html[data-th="light"] .wrap h2{text-shadow:2px 2px 0 var(--m)}
+@media (min-width:900px){h1{font-size:9vw}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <canvas id="bg"></canvas><canvas id="fx"></canvas>
@@ -65,13 +83,14 @@ li{margin:5px 0;line-height:1.45;font-size:14px}
 <div class="ht"></div>
 <nav class="nav" aria-label="Sections"><button class="pill" data-k="gacha">Résumé</button><button class="pill" data-k="learn">Study</button><button class="pill" data-k="skills">Skills</button><button class="pill" data-k="contact">Contact</button></nav>
 <button class="vn" id="vn" aria-label="Play music"><span class="disc"></span><span class="lab" id="lb">▶</span></button>
+<button class="tg" id="tg" aria-label="Switch to light theme">☀</button>
 <a class="tk" href="mailto:abhishekvshukla@proton.me">HIRE ME</a>
 <div class="row">
-<button class="m p" data-k="learn" aria-label="Study Hall: education and certifications"><b>STUDY<br>HALL</b><i></i><u></u></button>
-<button class="m g" data-k="gacha" aria-label="Résumé gacha: play to reveal the résumé"><b>RÉSUMÉ<br>GACHA</b><i></i><u></u></button>
-<button class="m v" data-k="skills" aria-label="Skills machine"><b>SKILLS</b><i></i><u></u></button></div>
+<button class='mc' data-k='learn' aria-label='Study Hall: education and certifications'><svg viewBox='0 0 120 236'><rect x='6' y='6' width='108' height='214' rx='7' fill='#ff4f9a' stroke='#14052e' stroke-width='4'/><rect x='6' y='6' width='108' height='30' rx='7' fill='#ff9ccb' stroke='#14052e' stroke-width='4'/><text x='60' y='28' text-anchor='middle' font-size='15' fill='#14052e'>STUDY CLAW</text><rect x='14' y='42' width='92' height='84' rx='5' fill='#8a6bff' stroke='#14052e' stroke-width='3'/><path d='M60 42v26M52 72q8 14 16 0' fill='none' stroke='#14052e' stroke-width='4'/><circle cx='30' cy='113' r='9' fill='#fff'/><circle cx='52' cy='115' r='8' fill='#ffd84d'/><circle cx='74' cy='113' r='9' fill='#7cffb0'/><circle cx='94' cy='115' r='8' fill='#fff'/><rect x='14' y='130' width='92' height='13' fill='#ffc933' stroke='#14052e' stroke-width='2'/><text x='60' y='140' text-anchor='middle' font-size='10' fill='#14052e'>FREE PLAY</text><circle cx='34' cy='176' r='12' fill='#14052e'/><rect x='70' y='158' width='26' height='34' rx='3' fill='#dfe2f0' stroke='#14052e' stroke-width='2'/><rect x='1' y='222' width='118' height='12' rx='3' fill='#9aa0b8' stroke='#14052e' stroke-width='3'/></svg></button>
+<button class='mc' data-k='gacha' aria-label='Résumé gacha: play to reveal the résumé'><svg viewBox='0 0 120 236'><rect x='6' y='6' width='108' height='214' rx='8' fill='#fff4d6' stroke='#14052e' stroke-width='4'/><rect x='12' y='12' width='96' height='38' rx='6' fill='#ffb92e' stroke='#14052e' stroke-width='3'/><text x='60' y='29' text-anchor='middle' font-size='15' fill='#14052e'>RÉSUMÉ</text><text x='60' y='44' text-anchor='middle' font-size='15' fill='#14052e'>GACHA</text><rect x='16' y='56' width='88' height='80' rx='8' fill='#e8f6ff' stroke='#14052e' stroke-width='3.5'/><circle cx='34' cy='120' r='11' fill='#ff4f9a'/><circle cx='56' cy='123' r='11' fill='#20c8f2'/><circle cx='78' cy='120' r='11' fill='#7cd96b'/><circle cx='95' cy='122' r='9' fill='#ff8a3d'/><circle cx='44' cy='98' r='11' fill='#a98bff'/><circle cx='68' cy='100' r='11' fill='#ffd84d'/><circle cx='88' cy='96' r='9' fill='#ff4f9a'/><rect x='20' y='144' width='80' height='38' rx='4' fill='#c5c8d6' stroke='#14052e' stroke-width='3'/><circle cx='60' cy='163' r='14' fill='#14052e'/><circle cx='60' cy='163' r='6' fill='#e8e8f2'/><rect x='34' y='188' width='52' height='22' rx='4' fill='#14052e'/><rect x='1' y='222' width='118' height='12' rx='3' fill='#ffb92e' stroke='#14052e' stroke-width='3'/></svg></button>
+<button class='mc' data-k='skills' aria-label='Skills machine'><svg viewBox='0 0 120 236'><rect x='6' y='6' width='108' height='214' rx='6' fill='#1f2a78' stroke='#14052e' stroke-width='4'/><rect x='10' y='10' width='100' height='22' rx='4' fill='#ffc933' stroke='#14052e' stroke-width='2'/><text x='60' y='27' text-anchor='middle' font-size='15' fill='#14052e'>SKILLS</text><rect x='14' y='38' width='72' height='134' rx='3' fill='#0c1240' stroke='#8fb8ff' stroke-width='2'/><path d='M20 48h12v16h-12zM36 48h12v16h-12zM52 48h12v16h-12zM68 48h12v16h-12z' fill='#ff4f9a'/><path d='M20 78h12v16h-12zM36 78h12v16h-12zM52 78h12v16h-12zM68 78h12v16h-12z' fill='#20f0ff'/><path d='M20 108h12v16h-12zM36 108h12v16h-12zM52 108h12v16h-12zM68 108h12v16h-12z' fill='#ffc933'/><path d='M20 138h12v16h-12zM36 138h12v16h-12zM52 138h12v16h-12zM68 138h12v16h-12z' fill='#7cff6b'/><path d='M16 66h68M16 96h68M16 126h68M16 156h68' stroke='#cfd6ff' stroke-width='2'/><rect x='92' y='40' width='16' height='44' rx='2' fill='#0a0f33'/><path d='M95 48h3M101 48h3M95 56h3M101 56h3M95 64h3M101 64h3' stroke='#20f0ff' stroke-width='3'/><rect x='92' y='96' width='16' height='10' rx='2' fill='#ffc933'/><rect x='14' y='180' width='72' height='32' rx='4' fill='#060a22' stroke='#8fb8ff' stroke-width='2'/><rect x='1' y='222' width='118' height='12' rx='3' fill='#8d95c8' stroke='#14052e' stroke-width='3'/></svg></button></div>
 <div class="hello"><p class="say"><b id="w">Models</b> too much.</p>
-<div class="links"><a class="pill" href="https://www.linkedin.com/in/shuklavabhishek" target="_blank" rel="noopener">LinkedIn</a><a class="pill" href="https://www.instagram.com/abhishekshvkla" target="_blank" rel="noopener">Instagram</a><a class="pill" href="mailto:abhishekvshukla@proton.me">Email</a><a class="pill" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a><button class="pill" data-k="gacha">Résumé</button></div></div>
+<div class="links"><a class="pill" href="https://www.linkedin.com/in/shuklavabhishek" target="_blank" rel="noopener">LinkedIn</a><a class="pill" href="https://www.instagram.com/abhishekshvkla" target="_blank" rel="noopener">Instagram</a><a class="pill" href="mailto:abhishekvshukla@proton.me">Email</a><a class="pill" aria-disabled="true">GitHub soon</a><button class="pill" data-k="gacha">Résumé</button></div></div>
 <div class="pill hint">Tap a machine to play it</div>
 <button class="pill" id="sk">Skip</button>
 <div id="pn" role="dialog" aria-modal="true"></div>
@@ -92,7 +111,7 @@ function beep(f,l,t){if(!on)return;try{ac=ac||new(window.AudioContext||window.we
 function fit(){var d=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*d;fx.height=innerHeight*d;bg.width=Math.ceil(innerWidth/3);bg.height=Math.ceil(innerHeight/3)}
 fit();addEventListener("resize",fit);
 var stars=[];for(var i=0;i<70;i++)stars.push([Math.random(),Math.random()*.55,Math.random()*6]);
-function scene(n){var t=n/1000,W=bg.width,H=bg.height,c=bc,hy=H*.57,g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,"#05010f");g.addColorStop(1,"#3a0f7a");c.fillStyle=g;c.fillRect(0,0,W,H);
+function scene(n){var t=n/1000,W=bg.width,H=bg.height,c=bc,hy=H*.57,g;if(LT){light(t,W,H,c,hy);requestAnimationFrame(scene);return}g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,"#05010f");g.addColorStop(1,"#3a0f7a");c.fillStyle=g;c.fillRect(0,0,W,H);
 stars.forEach(function(s){c.fillStyle="rgba(255,255,255,"+(.4+.6*Math.abs(Math.sin(t+s[2])))+")";c.fillRect(s[0]*W,s[1]*H,2,2)});
 var r=Math.min(W,H)*.2,sx=W*.5,sy=hy-r*.9;g=c.createLinearGradient(0,sy-r,0,sy+r);g.addColorStop(0,"#f6ff3d");g.addColorStop(1,"#ff2bd6");c.fillStyle=g;c.shadowColor="#ff2bd6";c.shadowBlur=60;c.beginPath();c.arc(sx,sy,r,0,7);c.fill();c.shadowBlur=0;
 c.fillStyle="#2a0a5e";for(var k=0;k<7;k++){c.fillRect(sx-r,sy+r*.1+k*r*.14,r*2,k*r*.025+2)}
@@ -143,5 +162,10 @@ var au=new Audio("theme.mp3"),uf=false;au.loop=true;
 function theme(o){if(o){au.play().then(function(){uf=true}).catch(function(){uf=false;music(true)})}else{if(uf)au.pause();else music(false)}}
 function playV(cb){var v=document.createElement("video"),d=false;v.src="reveal.mp4";v.playsInline=true;v.muted=true;v.style.cssText="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:30;background:#000";function end(){if(d)return;d=true;v.remove();$("sk").style.display="none";cb()}v.onended=end;v.onerror=function(){if(d)return;d=true;v.remove();play(6.5,true,cb)};document.body.appendChild(v);$("sk").style.display="block";$("sk").onclick=end;v.play().catch(v.onerror)}
 $("vn").onclick=function(){on=!on;theme(on);this.classList.toggle("pl",on);$("lb").textContent=on?"❚❚":"▶";this.setAttribute("aria-label",on?"Pause music":"Play music")};
+var LT=false;
+function light(t,W,H,c,hy){var cx=W/2,cy=hy*.7,R=Math.hypot(W,H),n=28,i,j,a,f=Math.floor(t*.3),o=t*.3-f,pa,pb,ya,yb;c.fillStyle='#f6c431';c.fillRect(0,0,W,H);c.fillStyle='#ffd65c';for(i=0;i<n;i+=2){a=t*.05+i/n*6.2832;c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,R,a,a+6.2832/n);c.closePath();c.fill()}
+c.fillStyle='#fff0b8';c.fillRect(0,hy,W,H-hy);
+for(i=0;i<14;i++){pa=Math.pow((i+o)/14,2);pb=Math.pow((i+1+o)/14,2);ya=hy+(H-hy)*pa;yb=hy+(H-hy)*pb;for(j=0;j<16;j++){c.fillStyle=((i+j+f)%2)?'#ffc933':'#fff6d0';c.beginPath();c.moveTo(cx+(j-8)*W*.2*pa,ya);c.lineTo(cx+(j-7)*W*.2*pa,ya);c.lineTo(cx+(j-7)*W*.2*pb,yb);c.lineTo(cx+(j-8)*W*.2*pb,yb);c.closePath();c.fill()}}}
+$('tg').onclick=function(){LT=!LT;document.documentElement.dataset.th=LT?'light':'dark';this.textContent=LT?'☾':'☀';this.setAttribute('aria-label',LT?'Switch to dark theme':'Switch to light theme')};
 var W=["Models","Researches","Forecasts","Runs","Reads"],wi=0;setInterval(function(){wi=(wi+1)%W.length;$("w").textContent=W[wi]},2000);
 </script></body></html>
