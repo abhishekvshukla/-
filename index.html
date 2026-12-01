@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abhishek Shukla</title>
+<meta name="description" content="Abhishek Shukla: finance, machine learning and quant research. Crank the machine for the résumé.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Sora:wght@400;600&family=VT323&display=swap">
+<style>
+:root{--m:#ff2bd6;--c:#20f0ff;--y:#f6ff3d;--v:#7a3cff;--bg:#05010f;--tx:#f4eeff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:Sora,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#fx{display:none;z-index:30}
+h1{position:absolute;left:6vw;top:calc(env(safe-area-inset-top,0px) + 17%);margin:0;font:900 clamp(40px,12.5vw,130px)/.95 Unbounded,Impact,sans-serif;text-shadow:-3px 0 var(--c),3px 0 var(--m),0 0 30px rgba(122,60,255,.6);z-index:2}
+h1 small{display:block;font:600 clamp(11px,2.6vw,16px)/1.4 Sora,sans-serif;letter-spacing:.06em;text-shadow:none;color:var(--c);margin-top:14px}
+.row{position:absolute;right:calc(clamp(64px,16vw,96px) + 28px);top:57%;transform:translateY(-97%);display:flex;gap:8px;align-items:flex-end;z-index:3}
+.m{all:unset;cursor:pointer;position:relative;width:clamp(70px,20vw,170px);aspect-ratio:1/1.95;border:2px solid var(--k);border-radius:8px;display:block;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 40%),#0d0524;box-shadow:0 0 22px var(--k),inset 0 0 18px rgba(255,255,255,.08);animation:bob 4s ease-in-out infinite}
+.m:nth-child(2){animation-delay:-1.3s}.m:nth-child(3){animation-delay:-2.6s}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.m:hover{box-shadow:0 0 44px var(--k),inset 0 0 18px rgba(255,255,255,.2)}
+.m:focus-visible,.pill:focus-visible,.cl:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.m b{position:absolute;inset:3% 6% auto;text-align:center;font:600 clamp(7px,2vw,12px)/1.2 Unbounded,sans-serif;color:var(--k);text-shadow:0 0 8px var(--k)}
+.m i{position:absolute;left:9%;right:9%;top:17%;height:44%;border:2px solid var(--k);border-radius:6px;overflow:hidden}
+.m u{position:absolute;left:9%;right:9%;bottom:6%;height:24%;border:2px solid var(--k);border-radius:5px;background:repeating-linear-gradient(90deg,var(--k) 0 2px,transparent 2px 9px);opacity:.55}
+.g{--k:var(--y)}.p{--k:var(--m)}.v{--k:var(--c)}
+.g i{background:radial-gradient(circle at 25% 70%,#ff2bd6 0 15%,transparent 16%),radial-gradient(circle at 55% 78%,#20f0ff 0 15%,transparent 16%),radial-gradient(circle at 80% 62%,#7cff6b 0 15%,transparent 16%),radial-gradient(circle at 42% 38%,#ff8a3d 0 15%,transparent 16%),radial-gradient(circle at 72% 30%,#a98bff 0 15%,transparent 16%),#1a0b4a}
+.p i{background:linear-gradient(#2a0a5e,#7a3cff);animation:sc 3s linear infinite}
+.v i{background:repeating-linear-gradient(#08123a 0 20%,var(--c) 20% 22%,#08123a 22% 44%);opacity:.9}
+@keyframes sc{50%{filter:hue-rotate(60deg)}}
+.hello{position:absolute;left:6vw;bottom:calc(env(safe-area-inset-bottom,0px) + 17%);z-index:4}
+.say{font:600 clamp(15px,4.4vw,22px) Unbounded,sans-serif;margin:0 0 14px}
+.say b{display:inline-block;min-width:7.5em;text-align:center;background:var(--m);border-radius:99px;padding:5px 14px;box-shadow:0 0 18px var(--m)}
+.links{display:flex;flex-wrap:wrap;gap:10px;max-width:90vw}
+.pill{all:unset;cursor:pointer;font:22px/1 VT323,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--m);padding:8px 18px;border:3px solid var(--m);border-radius:99px;background:#05010f;box-shadow:0 0 16px var(--m),inset 0 0 10px rgba(255,43,214,.35)}
+.pill:hover{background:#3a0a35}.pill[aria-disabled]{opacity:.5;cursor:default}
+.hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);white-space:nowrap;z-index:4;cursor:default}
+.top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;z-index:5}
+#sk{position:fixed;z-index:35;right:16px;top:calc(env(safe-area-inset-top,0px) + 14px);display:none}
+#pn{position:fixed;inset:0;z-index:40;display:none;overflow:auto;background:rgba(5,1,15,.9);backdrop-filter:blur(14px);padding:calc(env(safe-area-inset-top,0px) + 20px) 18px calc(env(safe-area-inset-bottom,0px) + 40px)}
+#pn.on{display:block;animation:fi .5s}@keyframes fi{from{opacity:0}}
+.wrap{max-width:720px;margin:0 auto}
+.wrap h2{font:900 clamp(26px,7vw,44px)/1 Unbounded,sans-serif;margin:8px 0 4px;text-shadow:-2px 0 var(--c),2px 0 var(--m)}
+.wrap h4{font:600 15px Unbounded,sans-serif;color:var(--y);margin:28px 0 8px}
+.sub{color:var(--c);margin:0 0 6px}
+.card{border-left:3px solid var(--k,var(--m));background:linear-gradient(90deg,rgba(122,60,255,.22),rgba(122,60,255,.04));padding:12px 16px;margin:10px 0;border-radius:0 12px 12px 0;animation:up .6s both}
+@keyframes up{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.card h3{margin:0;font:600 15px/1.3 Unbounded,sans-serif}.card small{color:var(--c)}.card p{margin:6px 0 0;line-height:1.55;font-size:14px;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{all:unset;cursor:pointer;padding:7px 14px;border-radius:99px;border:1.5px solid var(--m);box-shadow:0 0 12px rgba(255,43,214,.5);font-weight:600;font-size:13px}
+.chip:active{background:var(--m)}
+.bar2{display:flex;gap:10px;margin:14px 0}
+li{margin:5px 0;line-height:1.45;font-size:14px}
+#bg{image-rendering:pixelated}
+.ht{position:fixed;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(circle,rgba(0,0,0,.6) 0 1.1px,transparent 1.7px) 0 0/5px 5px,repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
+.nav{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:14px;right:14px;display:flex;flex-wrap:wrap;gap:8px;z-index:5}
+.nav .pill{font-size:19px;padding:5px 14px}
+.vn{all:unset;cursor:pointer;position:fixed;z-index:6;top:50%;transform:translateY(-50%);right:12px;width:clamp(64px,16vw,96px);height:clamp(64px,16vw,96px);border-radius:50%;filter:drop-shadow(0 0 16px var(--v))}
+.vn:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 30%,rgba(0,0,0,.28) 31% 33%,transparent 34% 52%,rgba(0,0,0,.28) 53% 55%,transparent 56%),conic-gradient(#5a4bd6,#b3aeff,#5a4bd6 25%,#3b2fa8 50%,#b3aeff 75%,#5a4bd6);animation:spin 2.4s linear infinite;animation-play-state:paused}
+.vn.pl .disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lab{position:absolute;left:28%;top:28%;width:44%;height:44%;border-radius:50%;background:#ff6f91;border:2px solid #1b0a46;display:grid;place-items:center;color:#fff;font:700 11px/1 Sora,sans-serif}
+.tk{position:absolute;right:4vw;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);z-index:4;text-decoration:none;font:26px/1 VT323,monospace;letter-spacing:.06em;color:#fff;padding:14px 30px;background:linear-gradient(#b0208f,#e0307f);clip-path:polygon(0 0,100% 0,100% 33%,95% 50%,100% 67%,100% 100%,0 100%,0 67%,5% 50%,0 33%);filter:drop-shadow(0 0 10px var(--m))}
+@media (min-width:900px){h1{font-size:7vw}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<canvas id="bg"></canvas><canvas id="fx"></canvas>
+<h1>ABHISHEK<br>SHUKLA<small>Finance, machine learning, quant research</small></h1>
+<div class="ht"></div>
+<nav class="nav" aria-label="Sections"><button class="pill" data-k="gacha">Résumé</button><button class="pill" data-k="learn">Study</button><button class="pill" data-k="skills">Skills</button><button class="pill" data-k="contact">Contact</button></nav>
+<button class="vn" id="vn" aria-label="Play music"><span class="disc"></span><span class="lab" id="lb">▶</span></button>
+<a class="tk" href="mailto:abhishekvshukla@proton.me">HIRE ME</a>
+<div class="row">
+<button class="m p" data-k="learn" aria-label="Study Hall: education and certifications"><b>STUDY<br>HALL</b><i></i><u></u></button>
+<button class="m g" data-k="gacha" aria-label="Résumé gacha: play to reveal the résumé"><b>RÉSUMÉ<br>GACHA</b><i></i><u></u></button>
+<button class="m v" data-k="skills" aria-label="Skills machine"><b>SKILLS</b><i></i><u></u></button></div>
+<div class="hello"><p class="say"><b id="w">Models</b> too much.</p>
+<div class="links"><a class="pill" href="https://www.linkedin.com/in/shuklavabhishek" target="_blank" rel="noopener">LinkedIn</a><a class="pill" href="https://www.instagram.com/abhishekshvkla" target="_blank" rel="noopener">Instagram</a><a class="pill" href="mailto:abhishekvshukla@proton.me">Email</a><a class="pill" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a><button class="pill" data-k="gacha">Résumé</button></div></div>
+<div class="pill hint">Tap a machine to play it</div>
+<button class="pill" id="sk">Skip</button>
+<div id="pn" role="dialog" aria-modal="true"></div>
+<script>
+var $=function(i){return document.getElementById(i)},I=[
+["Research Associate","PredictRAM, SEBI registered research analyst firm","Nov 2026 – Present","Quantitative financial research across markets, data science and computational analytics: statistical modelling, Python-based analysis and algorithmic strategy research with AI/ML."],
+["Machine Learning Intern","SYNK","Aug – Oct 2026","Prototyped generative models for 3D environments, avatar systems and real-time multimodal interaction, with a focus on low-latency deployment."],
+["Data Science & Quant Intern","Kotak Mahindra Mutual Funds","Mar – May 2026","Built and evaluated four machine learning models for inflation forecasting using Python, Pandas and NumPy."],
+["Student Researcher","Somaiya Vidyavihar University","Nov 2025 – Mar 2026","Co-authored a research paper on what drives mobile travel app adoption across consumer segments."],
+["Summer Academy","Morgan Stanley","Jul – Aug 2025","Selected for the summer academy (under 1% acceptance)."],
+["University Campus Partner","Perplexity AI","Aug – Nov 2025","Represented Perplexity AI on campus."],
+["Sub Head, Finance","Cultural Forum Club","Jul 2026 – Present","Leads finance for the club; previously a finance committee member."],
+["Run Ambassador","NextLap Run Club","Apr 2026 – Present","Campus ambassador. Fundraiser for HelpAge India since 2019."]],
+S=["Python","MySQL","Pandas","NumPy","R","PyTorch","Scikit-Learn","TensorFlow","English","Hindi","German (A2)"],
+C=["Mathematics for ML, Imperial College London","Supervised ML, Stanford","Probability & Statistics for ML, DeepLearning.AI","Equity Research & Valuation, NSE India","Generative AI Applications, IBM","Investment Banking Simulation, J.P. Morgan","Forward Program, McKinsey.org","SEBI Investor Awareness Test, NISM","Blockchain Deep Dive, Binance","Management Consulting Simulation, PwC"],
+on=false,ac=null,bg=$("bg"),bc=bg.getContext("2d"),fx=$("fx"),fc=fx.getContext("2d"),pn=$("pn");
+function beep(f,l,t){if(!on)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type=t||"square";o.frequency.setValueAtTime(f,ac.currentTime);if(t)o.frequency.exponentialRampToValueAtTime(f*8,ac.currentTime+l);g.gain.value=.05;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+l);o.stop(ac.currentTime+l)}catch(e){}}
+function fit(){var d=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*d;fx.height=innerHeight*d;bg.width=Math.ceil(innerWidth/3);bg.height=Math.ceil(innerHeight/3)}
+fit();addEventListener("resize",fit);
+var stars=[];for(var i=0;i<70;i++)stars.push([Math.random(),Math.random()*.55,Math.random()*6]);
+function scene(n){var t=n/1000,W=bg.width,H=bg.height,c=bc,hy=H*.57,g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,"#05010f");g.addColorStop(1,"#3a0f7a");c.fillStyle=g;c.fillRect(0,0,W,H);
+stars.forEach(function(s){c.fillStyle="rgba(255,255,255,"+(.4+.6*Math.abs(Math.sin(t+s[2])))+")";c.fillRect(s[0]*W,s[1]*H,2,2)});
+var r=Math.min(W,H)*.2,sx=W*.5,sy=hy-r*.9;g=c.createLinearGradient(0,sy-r,0,sy+r);g.addColorStop(0,"#f6ff3d");g.addColorStop(1,"#ff2bd6");c.fillStyle=g;c.shadowColor="#ff2bd6";c.shadowBlur=60;c.beginPath();c.arc(sx,sy,r,0,7);c.fill();c.shadowBlur=0;
+c.fillStyle="#2a0a5e";for(var k=0;k<7;k++){c.fillRect(sx-r,sy+r*.1+k*r*.14,r*2,k*r*.025+2)}
+c.fillStyle="#0a0220";c.fillRect(0,hy,W,H-hy);c.lineWidth=2;c.shadowBlur=10;
+for(k=-14;k<=14;k++){c.strokeStyle="rgba(32,240,255,.8)";c.shadowColor="#20f0ff";c.beginPath();c.moveTo(W/2,hy);c.lineTo(W/2+k*W*.18,H);c.stroke()}
+for(k=0;k<16;k++){var p=((k+(t*.5)%1)/16),y=hy+(H-hy)*p*p;c.strokeStyle="rgba(255,43,214,"+(.3+p*.7)+")";c.shadowColor="#ff2bd6";c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+c.shadowBlur=0;c.fillStyle="#ff2bd6";c.globalAlpha=.9;c.fillRect(0,hy-2,W,3);c.globalAlpha=1;requestAnimationFrame(scene)}
+requestAnimationFrame(scene);
+var CL=[];for(i=0;i<46;i++)CL.push([Math.random(),Math.random(),.5+Math.random()]);
+function cloud(c,x,y,r){c.beginPath();c.arc(x,y,r,0,7);c.arc(x+r*.9,y+r*.2,r*.8,0,7);c.arc(x-r*.9,y+r*.2,r*.7,0,7);c.fill()}
+function orb(c,x,y,r,a,b){var g=c.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);g.addColorStop(0,"#fff");g.addColorStop(.35,a);g.addColorStop(1,b);c.fillStyle=g;c.shadowColor=a;c.shadowBlur=r*.8;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.shadowBlur=0}
+function draw(t,d,full){var W=fx.width,H=fx.height,c=fc,u=t/d,m=Math.min(W,H),vv;
+if(full&&u<.62){var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#1566d6");g.addColorStop(1,"#8fd0ff");c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle="rgba(255,255,255,.92)";
+CL.forEach(function(q){var y=((q[1]*H*1.3-t*q[2]*H*.3*(1+u*2.5))%(H*1.3)+H*1.3)%(H*1.3)-H*.15;cloud(c,q[0]*W,y,m*.07*q[2])});
+orb(c,W/2+Math.sin(t*3)*W*.07,H*.34+Math.sin(t*2)*H*.03,m*.1,"#3a8cff","#0b2b9a");orb(c,W*.28+Math.sin(t*2)*W*.03,H*.72,m*.035,"#ff4d4d","#8a0f1f");
+if(u<.07){c.fillStyle="rgba(5,1,15,"+(1-u/.07)+")";c.fillRect(0,0,W,H)}}
+else{vv=full?(u-.62)/.38:u;c.fillStyle="#08124a";c.fillRect(0,0,W,H);var cx=W/2,cy=H/2,R=Math.hypot(W,H)/2;c.lineCap="round";
+for(var i=0;i<26;i++){var p=((i/26)+vv*1.2)%1,r=p*p*R,h=[318,190,235][i%3];c.strokeStyle="hsl("+h+",95%,"+(52+18*(i%2))+"%)";c.lineWidth=2+p*R*.05;
+for(var j=0;j<3;j++){var a=t*(2+(1-p)*4)+j*2.1+p*5;c.beginPath();c.arc(cx,cy,r,a,a+1.6);c.stroke()}}
+c.fillStyle="#1a2aff";c.beginPath();c.arc(cx,cy,R*.14*Math.min(1,vv*1.5),0,7);c.fill()}
+if(u>.92){c.fillStyle="rgba(255,255,255,"+(u-.92)/.08+")";c.fillRect(0,0,W,H)}}
+function play(d,full,cb){fx.style.display="block";$("sk").style.display="block";var s=performance.now(),sk=false;$("sk").onclick=function(){sk=true};
+beep(120,d*.9,"sawtooth");(function f(n){var t=(n-s)/1000;if(t>=d||sk){fx.style.display="none";$("sk").style.display="none";cb();return}draw(t,d,full);requestAnimationFrame(f)})(s)}
+function card(a,i){return'<div class="card" style="animation-delay:'+i*.09+'s"><h3>'+a[0]+'</h3><small>'+a[1]+' · '+a[2]+'</small><p>'+a[3]+'</p></div>'}
+function hd(s){return'<div class="bar2"><button class="pill cl" id="cl">Close</button><a class="pill" href="Abhishek_Shukla_Resume.pdf" download>PDF</a></div><h2>ABHISHEK SHUKLA</h2><p class="sub">'+s+'</p>'}
+var P={
+exp:function(){return'<h4>Experience</h4>'+I.map(card).join("")},
+contact:function(){return'<h4>Find me</h4><div class="chips"><a class="chip" href="https://www.linkedin.com/in/shuklavabhishek" target="_blank" rel="noopener">LinkedIn</a><a class="chip" href="https://www.instagram.com/abhishekshvkla" target="_blank" rel="noopener">Instagram</a><a class="chip" href="mailto:abhishekvshukla@proton.me">abhishekvshukla@proton.me</a><a class="chip" href="Abhishek_Shukla_Resume.pdf" download>Résumé PDF</a></div>'},
+learn:function(){return'<h4>Education</h4>'+card(["BBA, Finance Honours","Somaiya Vidyavihar University","Graduating May 2028 · GPA 8.0/10","Operations research, statistics, data science, international finance, portfolio management, strategic financial management and venture development."],0)+'<h4>Research</h4>'+card(["Mobile Travel Application Adoption","Published research report","2025 – 2026","A causal examination of technology acceptance factors among diverse consumer segments."],1)+'<h4>Certifications</h4><ul>'+C.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul>'},
+skills:function(){return'<h4>Skills</h4><div class="chips">'+S.map(function(s){return'<button class="chip">'+s+'</button>'}).join("")+'</div>'}};
+function show(k){pn.innerHTML='<div class="wrap">'+hd(k=="gacha"?"Finance, machine learning and quant research. Mumbai, India.":k=="learn"?"Study Hall":k=="contact"?"Contact":"Skills machine")+(k=="gacha"?P.exp()+P.learn()+P.skills():P[k]())+'</div>';pn.classList.add("on");pn.scrollTop=0;$("cl").onclick=function(){pn.classList.remove("on")};pn.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){beep(300+Math.random()*400,.1)}})}
+document.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){var k=b.dataset.k;k=="gacha"?playV(function(){show(k)}):play(1.3,false,function(){show(k)})}});
+document.onkeydown=function(e){if(e.key=="Escape")pn.classList.remove("on")};
+var A=null,MG,NB,SAT,DL,M={t:null,s:0,n:0},CH=[[60,63,67],[56,60,63],[53,56,60],[55,59,62,65]],RT=[36,32,29,31];
+function ctx(){if(A)return;A=new(window.AudioContext||window.webkitAudioContext)();var cp=A.createDynamicsCompressor(),fb=A.createGain(),k=new Float32Array(256),i,l=A.sampleRate,d;for(i=0;i<256;i++)k[i]=Math.tanh((i/128-1)*3);MG=A.createGain();MG.gain.value=.9;MG.connect(cp);cp.connect(A.destination);SAT=A.createWaveShaper();SAT.curve=k;SAT.connect(MG);DL=A.createDelay(1);DL.delayTime.value=.42;fb.gain.value=.35;DL.connect(fb);fb.connect(DL);DL.connect(MG);NB=A.createBuffer(1,l,l);d=NB.getChannelData(0);for(i=0;i<l;i++)d[i]=Math.random()*2-1}
+function hz(n){return 440*Math.pow(2,(n-69)/12)}
+function osc(ty,f,t,dur,v,dst,a){var o=A.createOscillator(),g=A.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+(a||.005));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dst||MG);o.start(t);o.stop(t+dur+.05)}
+function piano(n,t,v){osc("triangle",hz(n),t,2.2,v);osc("sine",hz(n)*2,t,.9,v*.35);osc("sine",hz(n),t,1.5,v*.5,DL)}
+function nz(t,dur,v,ty,f){var s=A.createBufferSource(),fl=A.createBiquadFilter(),g=A.createGain();s.buffer=NB;fl.type=ty;fl.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(MG);s.start(t);s.stop(t+dur)}
+function b808(n,t,dur,v){var o=A.createOscillator(),g=A.createGain();o.frequency.setValueAtTime(hz(n)*3,t);o.frequency.exponentialRampToValueAtTime(hz(n),t+.06);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(SAT);o.start(t);o.stop(t+dur)}
+function step(s,t){var bar=Math.floor(s/16)%8,p=s%16,ch=CH[bar%4],pp=[0,3,6,8,11,14],ix=pp.indexOf(p);
+if(ix>-1)piano(ch[ix%ch.length]+(ix>2?12:0),t,.15);if(p==0)piano(ch[0]-12,t,.2);if(p==10)piano(ch[2]+12,t,.12);
+if(bar>=2&&p==0){var f=A.createBiquadFilter();f.type="lowpass";f.frequency.value=1100;f.connect(MG);ch.forEach(function(n){[-5,5].forEach(function(c){osc("sawtooth",hz(n)*(1+c/1000),t,3.4,.03,f,.9)})})}
+if(bar>=4){if(p==0)b808(RT[bar%4],t,1.4,.6);if(p==10)b808(RT[bar%4],t,.5,.5);if(p==8){nz(t,.2,.3,"bandpass",1800);osc("triangle",190,t,.12,.2)}if(p%2==0||(bar==7&&p>=12))nz(t,.04,.1,"highpass",8000)}}
+function tick(){var sd=60/76/4;while(M.n<A.currentTime+.25){step(M.s,M.n);M.s++;M.n+=sd}}
+function music(o){ctx();if(o){A.resume();MG.gain.setTargetAtTime(.9,A.currentTime,.05);M.n=A.currentTime+.08;M.t=setInterval(tick,50)}else{clearInterval(M.t);MG.gain.setTargetAtTime(0,A.currentTime,.15)}}
+var au=new Audio("theme.mp3"),uf=false;au.loop=true;
+function theme(o){if(o){au.play().then(function(){uf=true}).catch(function(){uf=false;music(true)})}else{if(uf)au.pause();else music(false)}}
+function playV(cb){var v=document.createElement("video"),d=false;v.src="reveal.mp4";v.playsInline=true;v.muted=true;v.style.cssText="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:30;background:#000";function end(){if(d)return;d=true;v.remove();$("sk").style.display="none";cb()}v.onended=end;v.onerror=function(){if(d)return;d=true;v.remove();play(6.5,true,cb)};document.body.appendChild(v);$("sk").style.display="block";$("sk").onclick=end;v.play().catch(v.onerror)}
+$("vn").onclick=function(){on=!on;theme(on);this.classList.toggle("pl",on);$("lb").textContent=on?"❚❚":"▶";this.setAttribute("aria-label",on?"Pause music":"Play music")};
+var W=["Models","Researches","Forecasts","Runs","Reads"],wi=0;setInterval(function(){wi=(wi+1)%W.length;$("w").textContent=W[wi]},2000);
+</script></body></html>
